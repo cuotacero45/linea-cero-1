@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Cuota Cero — paleta sobria oscura (negro casi puro + dorado tenue) */
+    --background: 0 0% 4%;            /* #0A0A0A */
+    --foreground: 40 15% 96%;         /* blanco hueso */
+
+    --card: 0 0% 6%;                  /* #0F0F0F */
+    --card-foreground: 40 15% 96%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 40 8% 65%;
+
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 45 67% 47%;               /* dorado tenue */
+
+    --accent: 45 67% 47%;             /* #C9A227 */
+    --accent-foreground: 0 0% 6%;
+
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-tight;
+  }
+
+  /* Selección con acento dorado sutil */
+  ::selection {
+    background-color: hsl(var(--accent) / 0.25);
+    color: hsl(var(--foreground));
+  }
+}
